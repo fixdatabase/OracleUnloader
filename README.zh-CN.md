@@ -18,11 +18,17 @@ Oracle 数据库无法打开或导出文件受损时，OracleUnloader 可从可�
 | EXP 或 EXPDP 导出文件 | 确认导出工具，收集数据泵导出集的全部分卷，并核对导出范围。 |
 | 文件误删 | 在磁盘镜像中查找 DBF 或 DMP 碎片，评估重组条件。 |
 
+## SYSTEM 表空间不可用时，先看什么？
+
+数据库无法进入 `MOUNT` 或 `OPEN` 状态时，记录完整报错及参数，包括 `ORA-00600` 的具体参数。先确定关键表所属的表空间。即使 `system01.dbf` 缺失，其他表空间的可读文件中仍可能保留目标表记录。
+
+导入中断时，先确认导出工具是 `EXP` 还是 `EXPDP`。数据泵导出集要收齐各分卷，检查缺失部分。恢复结果可按批次交付脚本，也可将表记录和可恢复的对象直接导入兼容的 Oracle 目标库。核验长文本前先比对源库和目标库字符集。
+
 ## 软件界面
 
-![DEMO.ORDERS 界面示意。左侧为对象树，右侧展示建表语句和分页订单样例。](public-OracleUnloader-01-Desktop-v3-Yuhan.png)
+![SALES.ORDERS 界面示意。左侧为对象树，右侧展示建表语句和分页订单样例。](OracleUnloader.png)
 
-DEMO.ORDERS 界面示意。左侧为对象树，右侧展示建表语句和分页订单样例。
+SALES.ORDERS 界面示意。左侧为对象树，右侧展示建表语句和分页订单样例。
 
 ## 如何核验结果
 
@@ -40,4 +46,4 @@ DEMO.ORDERS 界面示意。左侧为对象树，右侧展示建表语句和分�
 
 ---
 
-根据北京雨翰数据技术有限公司公众号 OracleUnloader 产品介绍整理。 · [技术指南](https://github.com/fixdatabase/database-recovery-guide/blob/main/README.zh-CN.md) · [客户案例](https://github.com/fixdatabase/database-recovery-cases/blob/main/README.zh-CN.md)
+[微信公众号原文](https://mp.weixin.qq.com/s?__biz=MzY5NjU1NjM3Ng==&mid=2247483744&idx=1&sn=5e73527a7d72ee5f497ef44041855255&chksm=f46a4f57c31dc641a80e98ba9b20ed3c5d473681461c8d0219d55f45bcef3c4cd7abd108a7e5#rd) · 2026-12-27 · [技术指南](https://github.com/fixdatabase/database-recovery-guide/blob/main/README.zh-CN.md) · [客户案例](https://github.com/fixdatabase/database-recovery-cases/blob/main/README.zh-CN.md)

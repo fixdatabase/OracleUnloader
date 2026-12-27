@@ -18,11 +18,17 @@ Preserve the originals and work on copies. Identify the tables and time range yo
 | EXP or Data Pump exports | Identify the export utility. Collect every part of a Data Pump set and check the source export scope. |
 | Deleted files | Scan a disk image for DBF or DMP fragments and check whether the pieces can be reassembled. |
 
+## What if SYSTEM is unavailable?
+
+If the database cannot reach `MOUNT` or `OPEN`, record the full error and parameters, including any `ORA-00600` arguments. Map the priority tables to their tablespaces. Even if `system01.dbf` is missing, readable files from other tablespaces may still contain records for those tables.
+
+For an interrupted import, identify whether `EXP` or `EXPDP` created the dump. Collect all Data Pump parts and check for missing segments. The team can deliver scripts for a staged import or load records and recoverable objects into a compatible Oracle database. Compare the source and target character sets before checking long text.
+
 ## Inside the tool
 
-![Illustration of DEMO.ORDERS with the object tree, table definition and a page of sample orders.](public-OracleUnloader-01-Desktop-v3-Yuhan.png)
+![Illustration of SALES.ORDERS with the object tree, table definition and a page of sample orders.](OracleUnloader.png)
 
-Illustration of DEMO.ORDERS with the object tree, table definition and a page of sample orders.
+Illustration of SALES.ORDERS with the object tree, table definition and a page of sample orders.
 
 ## Verify the result
 
@@ -40,4 +46,4 @@ This repository contains product documentation. For software access or a recover
 
 ---
 
-Adapted from the OracleUnloader product introduction by [FixDatabase](https://github.com/fixdatabase). · [Recovery guides](https://github.com/fixdatabase/database-recovery-guide) · [Case studies](https://github.com/fixdatabase/database-recovery-cases)
+[Original WeChat article in Chinese](https://mp.weixin.qq.com/s?__biz=MzY5NjU1NjM3Ng==&mid=2247483744&idx=1&sn=5e73527a7d72ee5f497ef44041855255&chksm=f46a4f57c31dc641a80e98ba9b20ed3c5d473681461c8d0219d55f45bcef3c4cd7abd108a7e5#rd) · 2026-12-27 · [Recovery guides](https://github.com/fixdatabase/database-recovery-guide) · [Case studies](https://github.com/fixdatabase/database-recovery-cases)
