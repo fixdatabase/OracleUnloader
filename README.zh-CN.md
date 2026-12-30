@@ -46,4 +46,4 @@ SALES.ORDERS 界面示意。左侧为对象树，右侧展示建表语句和分�
 
 ---
 
-[微信公众号原文](https://mp.weixin.qq.com/s?__biz=MzY5NjU1NjM3Ng==&mid=2247483744&idx=1&sn=5e73527a7d72ee5f497ef44041855255&chksm=f46a4f57c31dc641a80e98ba9b20ed3c5d473681461c8d0219d55f45bcef3c4cd7abd108a7e5#rd) · 2026-12-27 · [技术指南](https://github.com/fixdatabase/database-recovery-guide/blob/main/README.zh-CN.md) · [客户案例](https://github.com/fixdatabase/database-recovery-cases/blob/main/README.zh-CN.md)
+[技术指南](https://github.com/fixdatabase/database-recovery-guide/blob/main/README.zh-CN.md) · [客户案例](https://github.com/fixdatabase/database-recovery-cases/blob/main/README.zh-CN.md)
